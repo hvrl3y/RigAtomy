@@ -907,7 +907,7 @@ EQUIP.push(
   more:[['Three points','Use the handrail. Tank-top stairs get slick quickly.']]},
  {id:'shell',name:'Tank shell',lab:'Shell',role:'Walls and floor of the tank',
   does:'The steel shell holds the mud. Ribs on the outside stiffen the walls against the weight of a full tank.',
-  watch:'Leaks at seams and nozzles, and bulging walls. The front wall is pulled away in the exploded view so you can see inside.',
+  watch:'Leaks at seams and nozzles, and bulging walls. Select Cut to see inside the tank.',
   f:'Capacity (bbl) = length x width x height (ft) / 5.615. For 40 x 10 x 7 ft of mud: 2,800 / 5.615 = about 499 bbl.',
   more:[['Cleaning','Settled solids build up in corners. Tanks are cleaned between wells or when changing mud systems.']]},
  {id:'skid',name:'Skid',lab:'Skid',role:'Runners the tank is moved and set on',
@@ -1030,8 +1030,8 @@ EQUIP.push(
   does:'Free gas leaves the top of the vessel through the vent line to the flare or a point well clear of the rig.',
   watch:'Restrictions. Every bend and foot of small pipe adds back pressure, and vent back pressure is what blows the liquid seal.',
   more:[['Size it generously','The vent should be large, as straight as possible, and open ended with no valves. Its friction at peak gas rate sets the pressure inside the vessel.']]},
- {id:'vessel',name:'Vessel',lab:'Vessel',role:'Open-topped pressure shell, shown split',
-  does:'The vessel gives gas time and space to separate from the mud at close to atmospheric pressure. The front half lifts away here so the baffles show.',
+ {id:'vessel',name:'Vessel',lab:'Vessel',role:'Open-topped pressure shell',
+  does:'The vessel gives gas time and space to separate from the mud at close to atmospheric pressure. Select Cut to see inside.',
   watch:'It is a low-pressure vessel. It only works while the vent is clear and the mud leg holds.',
   more:[['Capacity','A separator can be overloaded by gas rate or by liquid rate. Slowing the circulating rate when gas reaches surface is how it is kept within limits.'],
         ['Not for everything','A gas buster handles free gas from a kick. Gas-cut mud with small entrained bubbles is treated afterward by the vacuum degasser.']]},
@@ -1341,8 +1341,8 @@ EQUIP.push(
   does:'A float rides on the mud in the vessel. As the level rises it opens a valve that bleeds air in and weakens the vacuum, so less mud is drawn in.',
   watch:'A stuck float. Stuck low, the vessel floods. Stuck high, it runs nearly empty.',
   more:[['Self-regulating','Because the vacuum is what lifts mud into the vessel, controlling the vacuum controls the level.']]},
- {id:'vessel',name:'Vessel',lab:'Vessel',long:["The vessel holds the vacuum and gives the mud room to spread out. It is rated for full vacuum and has to stay airtight. Door gaskets, sight glasses and pipe connections are all places where air can leak in. A leak shows as a vacuum that will not build even though the pump is running well.", "Gas-cut mud is light at the flow line because it is full of bubbles. Sent on as it is, it lowers pump efficiency and gives false pit volumes, and the centrifugal pumps that feed the cones cannot pump it properly. The degasser is placed right after the sand trap so that everything downstream gets solid mud."],calc:[["Gas in the mud by volume", "Gas fraction = 1 - (gas-cut mud weight / original mud weight)", "Mud that went down at 10.0 ppg and weighs 9.2 ppg at the flow line is 1 - 0.92 = 8 percent gas by volume."]],role:'Vacuum tank, shown split',
-  does:'The vessel holds the vacuum and the internals. The top half lifts off here so the leaves show.',
+ {id:'vessel',name:'Vessel',lab:'Vessel',long:["The vessel holds the vacuum and gives the mud room to spread out. It is rated for full vacuum and has to stay airtight. Door gaskets, sight glasses and pipe connections are all places where air can leak in. A leak shows as a vacuum that will not build even though the pump is running well.", "Gas-cut mud is light at the flow line because it is full of bubbles. Sent on as it is, it lowers pump efficiency and gives false pit volumes, and the centrifugal pumps that feed the cones cannot pump it properly. The degasser is placed right after the sand trap so that everything downstream gets solid mud."],calc:[["Gas in the mud by volume", "Gas fraction = 1 - (gas-cut mud weight / original mud weight)", "Mud that went down at 10.0 ppg and weighs 9.2 ppg at the flow line is 1 - 0.92 = 8 percent gas by volume."]],role:'Vacuum tank',
+  does:'The vessel holds the vacuum and the internals. Select Cut to see inside.',
   watch:'Leaks at hatches and fittings, which stop it pulling vacuum.',
   more:[['Checking it works','Weigh the mud going in and coming out with a pressurized mud balance. The outlet should be back at true mud weight.']]},
  {id:'leaves',name:'Leaves',lab:'Leaves',long:["Gas comes out of mud at a surface. In a full tank a bubble has to rise through feet of thick mud. On the leaves the mud is spread into a film a fraction of an inch thick, so every bubble is close to a surface, and under vacuum it is also larger and more buoyant. That combination lets a degasser clear several hundred gallons a minute.", "The film has to stay thin and even. Leaves caked with dried mud or barite make the flow channel, and thick streams carry gas straight through. Viscous mud and high gel strengths hold bubbles tightly, so thick mud needs more vacuum and a lower rate for the same result."],role:'Plates that spread the mud thin',
@@ -1890,7 +1890,7 @@ EQUIP.push(
   watch:'One pump, one job. Manifolds that let any pump feed anything invite a line-up that bypasses the equipment.',
   more:[['Suction lines','Each pump draws from the bottom of its own compartment through a short, full-size line.']]},
  {id:'tank',name:'Tank',lab:'Tank',role:'Steel tank, walkway and handrail',
-  does:'The tank holds the active volume. The front wall lifts away here so the compartments show.',
+  does:'The tank holds the active volume. Select Cut to see inside.',
   watch:'Grating in place, handrails up, and tank volume per inch known for the pit level calculations.',
   more:[['Volume','Rectangular tank volume (bbl) = length x width x depth (ft) / 5.615.']]}
  ]},
@@ -1911,7 +1911,7 @@ EQUIP.push(
   more:[['Screen opening','A finer screen gives cleaner recovered fluid and blinds faster. A coarser one passes more fines into the fluid.'],
         ['Flushing','The screen is flushed with base fluid at shutdown so cuttings do not set up on it.']]},
  {id:'housing',name:'Housing',lab:'Housing',role:'Shell that catches the liquid',
-  does:'The housing surrounds the screen and catches the recovered fluid. The front half lifts away here so the screen shows.',
+  does:'The housing surrounds the screen and catches the recovered fluid. Select Cut to see inside.',
   watch:'Access doors closed and interlocked while running.',
   more:[['Lockout','The rotating assembly takes time to stop. Lock out and confirm zero speed before opening a door.']]},
  {id:'effluent',name:'Effluent outlets',lab:'Effluent',role:'Recovered fluid out',
@@ -2183,11 +2183,18 @@ var packages=[
  ['inv','Inverter modules','Power switches synthesize variable-frequency output for the rig motors.'],
  ['air','Cooling units','Roof units remove heat generated by the power electronics.']]]
 ];
+      packages.push(['bha','Rotary BHA','Bits and directional','Rotary BHA','This rotary bottom-hole assembly is shortened to show how the connections fit. With Run on, it turns clockwise as viewed from above, looking downhole.',[
+ ['cross','Crossover sub','Matches the connection on the drill string to the connection on the collar.'],
+ ['collar','Drill collar','Thick steel walls add weight and stiffness near the bit. The center bore carries drilling fluid.'],
+ ['stab','Blade stabilizer','Hardfaced blades support the assembly against the borehole wall. Spaces between them let fluid and cuttings pass.'],
+ ['sub','Bit sub','A box connection at each end joins the stabilizer pin to the upward-facing pin of the bit.'],
+ ['pdc','PDC bit','The fixed blades carry cutters that shear rock as the assembly turns. Open the bit to inspect its cutting structure.','bit']
+]]);
 var rigDef=EQUIP.filter(function(e){return e.id==='rig'})[0];
 packages.forEach(function(q,i){
  var parts=q[5].map(function(a){return {id:a[0],name:a[1],lab:a[1],role:a[2].split('.')[0],does:a[2],sub:a[3]}});
  EQUIP.push({id:q[0],name:q[1],cat:q[2],blurb:q[4],parts:parts,rot:[i===1?.48:.34,i===0?.12:-.54],mode:'rows',specs:[['Model','Illustrative assembly'],['Groups',String(parts.length)]]});
- rigDef.parts.push({id:q[0],name:q[1],lab:q[3],role:q[2],does:q[4],pt:[[-20.8,3,-17.7],[0,1.4,11],[2,9,1],[0,10,0],[-5,1,4],[-20.8,3,-8.6]][i],open:[q[0]]})
+ rigDef.parts.push({id:q[0],name:q[1],lab:q[3],role:q[2],does:q[4],pt:[[-20.8,3,-17.7],[0,1.4,11],[1.15,9,0],[0,11,0],[-5,1,4],[-20.8,3,-8.6],[8.55,.64,9.6]][i],open:[q[0]]})
 });
 
 var ALL=EQUIP.slice();EQUIP=EQUIP.filter(function(e){return !e.hidden});
@@ -2608,11 +2615,11 @@ function initThree(){
   function buildBuster(K){
     var p,pc,m,i;
     p=K.part('vessel');m=K.paint(0x9EA7AE,true);
-    pc=K.piece(p,[0,0,0]);
+    pc=K.piece(p,[-2.55,0,0]);
     K.add(p,pc,new T.CylinderGeometry(1,1,5,40,1,true,PI/2,PI),m,[0,3.5,0]);
     K.add(p,pc,lathe([[1.0,6.0],[0.82,6.38],[0.3,6.6]]),m);K.add(p,pc,lathe([[1.0,1.0],[0.5,0.5],[0.3,0.4]]),m);
     [1.2,3.5,5.8].forEach(function(y){K.add(p,pc,new T.CylinderGeometry(1.04,1.04,0.1,40,1,true,PI/2,PI),m,[0,y,0])});
-    pc=K.piece(p,[0,0,2.6]);
+
     K.add(p,pc,new T.CylinderGeometry(1,1,5,40,1,true,-PI/2,PI),m,[0,3.5,0]);
     [1.2,3.5,5.8].forEach(function(y){K.add(p,pc,new T.CylinderGeometry(1.04,1.04,0.1,40,1,true,-PI/2,PI),m,[0,y,0])});
 
@@ -2899,9 +2906,9 @@ function initThree(){
   function buildDegas(K){
     var p,pc,m,i;
     p=K.part('vessel');m=K.paint(0x2E5A88,true);
-    pc=K.piece(p,[0,0,0]);K.add(p,pc,halfShell(0.9,3.6,false),m,[0,1.8,0]);
+    pc=K.piece(p,[0,0,-2.6]);K.add(p,pc,halfShell(0.9,3.6,false),m,[0,1.8,0]);
     [-1.8,1.8].forEach(function(x){K.add(p,pc,new T.CircleGeometry(0.9,32,PI,PI),m,[x,1.8,0],[0,PI/2,0])});[0.93,-0.93].forEach(function(z){K.add(p,pc,box(3.7,0.06,0.1),m,[0,1.78,z])});
-    pc=K.piece(p,[0,2.4,0]);K.add(p,pc,halfShell(0.9,3.6,true),m,[0,1.8,0]);
+    K.add(p,pc,halfShell(0.9,3.6,true),m,[0,1.8,0]);
     [-1.8,1.8].forEach(function(x){K.add(p,pc,new T.CircleGeometry(0.9,32,0,PI),m,[x,1.8,0],[0,PI/2,0])});[0.93,-0.93].forEach(function(z){K.add(p,pc,box(3.7,0.06,0.1),m,[0,1.84,z])});
 
     p=K.part('leaves');pc=K.piece(p,[0,1.2,0]);m=K.steel(0xC4CCD2,true);
@@ -2946,10 +2953,12 @@ function initThree(){
 
     p=K.part('brake');pc=K.piece(p,[0,1.8,0]);
     xs.forEach(function(x){K.add(p,pc,cylY(0.34,0.34,0.25,24),K.paint(0x2B3036),[x,7.42,0]);K.add(p,pc,cylY(0.38,0.38,0.04,24),K.chrome(),[x,7.27,0])});
+      K.add(p,pc,box(1.45,.11,.18),m,[0,7.42,-.23]);
 
     p=K.part('motor');pc=K.piece(p,[0,0.9,0]);m=K.paint(0x4A5158);
     xs.forEach(function(x){K.add(p,pc,cylY(0.42,0.42,1.4,28),m,[x,6.55,0]);for(var k=0;k<7;k++)K.add(p,pc,cylY(0.46,0.46,0.03,24),m,[x,6.05+k*0.16,0]);
-      K.add(p,pc,box(0.4,0.5,0.4),K.dark(),[x*1.25,6.6,0.55])});
+      K.add(p,pc,box(0.4,0.5,0.4),K.dark(),[x*1.25,6.6,0.51])});
+      K.add(p,pc,box(1.6,.21,.32),m,[0,5.89,0]);
 
     p=K.part('gearbox');pc=K.piece(p,[0,0,0]);m=K.paint(0xFFC400);
     K.add(p,pc,box(2.4,1.2,1.6),m,[0,5.2,0]);K.add(p,pc,cylY(0.6,0.6,0.2,28),m,[0,4.52,0]);[1.25,-1.25].forEach(function(x){K.add(p,pc,box(0.2,0.5,0.6),m,[x,5.55,0])});
@@ -2959,6 +2968,7 @@ function initThree(){
     K.add(p,pc,box(1.8,2.6,0.25),m,[0,5.3,-1.45]);[[0.7,4.9],[-0.7,4.9],[0.7,5.6],[-0.7,5.6]].forEach(function(q){K.add(p,pc,box(0.22,0.22,0.7),m,[q[0],q[1],-1.0])});
     [[1.0,4.2],[-1.0,4.2],[1.0,6.4],[-1.0,6.4]].forEach(function(q){K.add(p,pc,cylX(0.14,0.14,0.2,16),K.chrome(),[q[0],q[1],-1.5])});
     K.add(p,pc,box(0.5,9.6,0.3),K.steel(0x9AA3AA),[0,4.6,-1.85]);
+      [4.9,5.6].forEach(function(y){K.add(p,pc,box(.69,.25,.22),m,[0,y,-1.66])});
 
     p=K.part('quill');pc=K.piece(p,[-2.4,-0.3,0]);
     K.add(p,pc,cylY(0.2,0.2,2.4,20),K.chrome(),[0,4.8,0]);K.add(p,pc,cylY(0.34,0.34,0.12,24),K.chrome(),[0,5.6,0]);K.add(p,pc,lathe([[0.2,3.6],[0.15,3.38]]),K.chrome(true));
@@ -2968,13 +2978,14 @@ function initThree(){
 
     p=K.part('ibop');pc=K.piece(p,[2.3,-0.9,0]);m=K.steel(0x7C858C);
     K.add(p,pc,cylY(0.3,0.3,0.6,24),m,[0,3.3,0]);K.add(p,pc,cylY(0.38,0.38,0.25,24),K.steel(0x9AA3AA),[0,3.3,0]);K.add(p,pc,box(0.5,0.06,0.1),K.dark(),[0.5,3.3,0]);
-    K.add(p,pc,cylY(0.3,0.3,0.5,24),m,[0,2.72,0]);K.add(p,pc,cylZ(0.07,0.1,6),K.chrome(),[0,2.72,0.3]);
+    K.add(p,pc,cylY(0.3,0.3,0.57,24),m,[0,2.72,0]);K.add(p,pc,cylZ(0.07,0.1,6),K.chrome(),[0,2.72,0.3]);
 
     p=K.part('saver');pc=K.piece(p,[2.3,-1.6,0]);
-    K.add(p,pc,cylY(0.27,0.27,0.45,24),K.chrome(),[0,2.2,0]);K.add(p,pc,lathe([[0.22,1.97],[0.16,1.7]]),K.chrome(true));
+    K.add(p,pc,cylY(0.27,0.27,0.51,24),K.chrome(),[0,2.2,0]);K.add(p,pc,lathe([[0.22,1.97],[0.16,1.7]]),K.chrome(true));
 
     p=K.part('links');pc=K.piece(p,[0,-1.9,0]);m=K.steel(0xB9C1C8);
     [0.85,-0.85].forEach(function(x){K.add(p,pc,box(0.14,2.4,0.14),m,[x,2.6,0]);[3.9,1.3].forEach(function(y){K.add(p,pc,new T.TorusGeometry(0.16,0.06,8,20),m,[x,y,0],[0,PI/2,0])})});
+      K.add(p,pc,box(1.75,.13,.13),m,[0,3.88,-.18]);
 
     p=K.part('grabber');pc=K.piece(p,[0,-1.7,1.5]);m=K.paint(0xFFC400);
     [0.42,-0.42].forEach(function(x){K.add(p,pc,box(0.5,0.6,0.9),m,[x,1.75,0]);K.add(p,pc,box(0.1,0.4,0.5),K.dark(),[x*0.36,1.75,0]);K.add(p,pc,cylX(0.1,0.1,0.3,12),K.chrome(),[x*1.95,1.75,0])});
@@ -3063,20 +3074,20 @@ function initThree(){
     K.add(p,pc,lathe([[0,0.12],[0.3,0.2],[0.52,0.55],[0.56,1.6],[0.5,1.6]]),m);
 
     p=K.part('blades');
-    for(i=0;i<N;i++){var a=i*2*PI/N,c=K.piece(p,[0.9*Math.cos(a),0,-0.9*Math.sin(a)]),bm=K.steel(0x5E6870);
+    for(i=0;i<N;i++){var a=i*2*PI/N,c=K.piece(p,[0,-1.85,0]),bm=K.steel(0x5E6870);
       put(K.add(p,c,box(0.36,1.0,0.2),bm),a,0.74,1.0);put(K.add(p,c,box(0.82,0.34,0.2),bm),a,0.44,0.26,0.62)}
 
     p=K.part('cutters');
-    for(i=0;i<N;i++){var a2=i*2*PI/N,c2=K.piece(p,[1.9*Math.cos(a2),-0.5,-1.9*Math.sin(a2)]);
+    for(i=0;i<N;i++){var a2=i*2*PI/N,c2=K.piece(p,[0,-3.26,0]);
       [[0.18,0.02],[0.36,0.12],[0.54,0.26],[0.72,0.4],[0.9,0.62],[0.93,0.84]].forEach(function(q){
         var g1=cylZ(0.085,0.14,16),me=K.add(p,c2,g1,K.steel(0x9AA3AA));put(me,a2,q[0],q[1],0,0.12);
         var me2=K.add(p,c2,cylZ(0.088,0.03,16),K.rubber());put(me2,a2,q[0],q[1],0,0.2)})}
 
     p=K.part('gauge');
-    for(i=0;i<N;i++){var a3=i*2*PI/N,c3=K.piece(p,[1.4*Math.cos(a3),1.0,-1.4*Math.sin(a3)]);put(K.add(p,c3,box(0.08,0.6,0.22),K.steel(0x4D565E)),a3,0.95,1.2);
+    for(i=0;i<N;i++){var a3=i*2*PI/N,c3=K.piece(p,[2.22,0,0]);put(K.add(p,c3,box(0.08,0.6,0.22),K.steel(0x4D565E)),a3,0.95,1.2);
       [1.0,1.2,1.4].forEach(function(y){put(K.add(p,c3,cylX(0.04,0.04,0.03,10),K.chrome()),a3,1.0,y)})}
 
-    p=K.part('nozzles');pc=K.piece(p,[0,-1.4,0]);
+    p=K.part('nozzles');pc=K.piece(p,[-1.65,0,0]);
     for(i=0;i<N;i++){var a4=(i+0.5)*2*PI/N;put(K.add(p,pc,cylY(0.1,0.08,0.16,14),K.steel(0x8C959C)),a4,0.3,0.12);put(K.add(p,pc,cylY(0.045,0.045,0.17,10),K.bore()),a4,0.3,0.118)}
   }
 
@@ -3105,7 +3116,7 @@ function initThree(){
     K.add(p,pc,cylY(0.16,0.16,0.3,20),m,[0,5.85,0]);K.add(p,pc,cylY(0.07,0.07,0.3,14),m,[0,6.15,0]);K.add(p,pc,cylY(0.02,0.13,0.2,16),m,[0,6.4,0]);
 
     p=K.part('cents');
-    [[2.05,-0.47],[3.45,-0.02],[4.65,0.42]].forEach(function(q){var c=K.piece(p,[1.3,q[1],0]),r=K.rubber();
+    [[2.05,-0.47],[3.45,-0.02],[4.65,0.42]].forEach(function(q){var c=K.piece(p,[1.3,0,0]),r=K.rubber();
       K.add(p,c,cylY(0.19,0.19,0.16,20),r,[0,q[0],0]);for(var k=0;k<3;k++){var a=k*2*PI/3;K.add(p,c,box(0.1,0.16,0.06),r,[0.23*Math.cos(a),q[0],-0.23*Math.sin(a)],[0,a,0])}});
   }
 
@@ -3292,13 +3303,13 @@ function initThree(){
     p=K.part('skid');pc=K.piece(p,[0,-2.5,0]);
     [1,-1].forEach(function(s){K.add(p,pc,box(L+1.2,SK,0.5),dk,[0,SK/2,s*(W/2-0.3)])});for(i=-4;i<=4;i++)K.add(p,pc,box(0.4,SK*0.8,W-0.8),dk,[i*L/8.6,SK*0.4,0]);
     [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(q){K.add(p,pc,new T.TorusGeometry(0.28,0.07,8,20),dk,[q[0]*(L/2+0.4),SK*0.6,q[1]*(W/2-0.3)])});
-    /* shell: floor, ends, back wall, and the front wall as its own piece so it can be pulled away */
+    /* Welded shell moves as one unit. */
     p=K.part('shell');pc=K.piece(p,[0,0,0]);var hH=DY-0.1-SK;
     K.add(p,pc,box(L,0.12,W),tk,[0,SK+0.06,0]);[1,-1].forEach(function(s){K.add(p,pc,box(0.12,hH,W),tk2,[s*L/2,SK+hH/2,0])});
     K.add(p,pc,box(L,hH,0.12),tk2,[0,SK+hH/2,-W/2]);
     for(i=-9;i<=9;i++)K.add(p,pc,box(0.18,hH,0.14),tk,[i*L/19,SK+hH/2,-W/2-0.1]);
     K.add(p,pc,box(L+0.3,0.3,0.3),tk,[0,DY-0.25,-W/2-0.1]);
-    var fw=K.piece(p,[0,0,6]);K.add(p,fw,box(L,hH,0.12),tk2,[0,SK+hH/2,W/2]);for(i=-9;i<=9;i++)K.add(p,fw,box(0.18,hH,0.14),tk,[i*L/19,SK+hH/2,W/2+0.1]);K.add(p,fw,box(L+0.3,0.3,0.3),tk,[0,DY-0.25,W/2+0.1]);
+    var fw=pc;K.add(p,fw,box(L,hH,0.12),tk2,[0,SK+hH/2,W/2]);for(i=-9;i<=9;i++)K.add(p,fw,box(0.18,hH,0.14),tk,[i*L/19,SK+hH/2,W/2+0.1]);K.add(p,fw,box(L+0.3,0.3,0.3),tk,[0,DY-0.25,W/2+0.1]);
     /* sand trap: sloped bottom under the shakers with a dump gate */
     p=K.part('sandtrap');pc=K.piece(p,[0,-1.2,0]);var tl=tankSpec.trap[1]-tankSpec.trap[0],tx=(tankSpec.trap[0]+tankSpec.trap[1])/2,sl=Math.sqrt(8.4*8.4+3.6*3.6);
     K.add(p,pc,box(tl-0.2,0.1,sl),K.paint(0x7C858C,true),[tx,SK+2.2,0.5],[Math.atan2(3.6,8.4),0,0]);
@@ -3354,7 +3365,7 @@ function initThree(){
     var Q={parts:K.parts},map={'*':'tank',header:'header'};
     Object.keys(K).forEach(function(k){Q[k]=K[k]});
     Q.part=function(id){var t=map[id]||map['*'];return K.parts[t]||K.part(t)};
-    buildSettling(Q);
+    buildSettling(Q);K.parts.tank.pieces.forEach(function(c){c.off.set(0,0,0)});
     var p=K.part('shakers'),pl=K.part('chutes'),pc,ps=[],DY=tankSpec.DY,W=tankSpec.W,szc=tankSpec.szc;
     tankSpec.xs.forEach(function(x,i){var st=K.piece(p,[0,4.5,0]),mv=K.piece(p,[0,4.5,0]);
       var tx=useModel(K,'shaker',{s:1.34,rot:[0,-PI/2,0],pin:[-0.525,-1.78,0],at:[x,DY,szc],to:function(sp){return [p,SHK_MOVE[sp]?mv:st]}});
@@ -3566,18 +3577,18 @@ function initThree(){
     mc:[['basket',0,'vib',VIB],['screen',0,'vib',VIB],['motors',0,'vib',VIB]],
     vib:[['rotor',0,'spin',SX(9)],['weights','all','spin',SX(9)]],
     emotor:[['rotor',0,'spin',SX(9)],['fan',0,'spin',SX(9)]],
-    motor:[['rotor',0,'spin',SY(5)],['trans',0,'spin',SY(5)],['shaft',0,'spin',SY(5)]],
+    motor:[['rotor',0,'spin',SY(-5)],['trans',0,'spin',SY(-5)],['shaft',0,'spin',SY(-5)]],
     pump:[['crank',0,'spin',{ax:'z',sp:3,pv:[-2.6,0.3,0]}],['pinion',0,'spin',{ax:'z',sp:-11,pv:[-3.35,1.0,0]}],
       ['pistons','all','crank',{dir:[1,0,0],amp:0.25,sp:3,phs:[0.5,2.594,4.688]}],['xhead','all','crank',{dir:[1,0,0],amp:0.25,sp:3,phs:[0.5,2.594,4.688]}]],
     cpump:[['impeller',0,'spin',SX(10)],['shaft',0,'spin',SX(10)],['coupling',0,'spin',SX(10)]],
     agit:[['shaft',0,'spin',SY(3)],['impeller',0,'spin',SY(3)],['coupling',0,'spin',SY(3)]],
-    td:[['quill',0,'spin',SY(3)],['ibop',0,'spin',SY(3)],['saver',0,'spin',SY(3)]],
+    td:[['quill',0,'spin',SY(-3)],['ibop',0,'spin',SY(-3)],['saver',0,'spin',SY(-3)]],
     dw:[['drum',0,'spin',{ax:'z',sp:1.5,pv:[0,1.2,0]}],['discs','all','spin',{ax:'z',sp:1.5,pv:[0,1.2,0]}]],
     blocks:[['csheaves',0,'spin',{ax:'z',sp:2,pv:[0,8,0]}],['tbsheaves',0,'spin',{ax:'z',sp:-2,pv:[0,2.5,0]}]],
-    bit:[['pin',0,'spin',SY(2)],['shank',0,'spin',SY(2)],['body',0,'spin',SY(2)],['blades','all','spin',SY(2)],['cutters','all','spin',SY(2)],['gauge','all','spin',SY(2)],['nozzles',0,'spin',SY(2)]],
-    tri:[['pin',0,'spin',SY(2)],['legs',0,'spin',SY(2)],['res','all','spin',SY(2)],['nozzles','all','spin',SY(2)],['journals','all','spin',SY(2)],['cones','all','spin',SY(2)],['teeth','all','spin',SY(2)]],
-    rcd:[['pipe',0,'spin',SY(3)],['element',0,'spin',SY(3)]],
-    rt:[['pipe',0,'spin',SY(2)],['slips','all','spin',SY(2)],['bushing','all','spin',SY(2)],['table',0,'spin',SY(2)],['pinion',0,'spin',SX(-7)]],
+    bit:[['pin',0,'spin',SY(-2)],['shank',0,'spin',SY(-2)],['body',0,'spin',SY(-2)],['blades','all','spin',SY(-2)],['cutters','all','spin',SY(-2)],['gauge','all','spin',SY(-2)],['nozzles',0,'spin',SY(-2)]],
+    tri:[['pin',0,'spin',SY(-2)],['legs',0,'spin',SY(-2)],['res','all','spin',SY(-2)],['nozzles','all','spin',SY(-2)],['journals','all','spin',SY(-2)],['cones','all','spin',SY(-2)],['teeth','all','spin',SY(-2)]],
+    rcd:[['pipe',0,'spin',SY(-3)],['element',0,'spin',SY(-3)]],
+    rt:[['pipe',0,'spin',SY(-2)],['slips','all','spin',SY(-2)],['bushing','all','spin',SY(-2)],['table',0,'spin',SY(-2)],['pinion',0,'spin',SX(7)]],
     dryer:[['rotor',0,'spin',SY(5)],['screen',0,'spin',SY(6)]],
     visc:[['rotor',0,'spin',{ax:'y',sp:6,pv:[0,0,0.25]}]]
   };
@@ -3655,6 +3666,7 @@ function initThree(){
     if(id==='genset'){
       base(7.8,2.5);
       part('engine',0,.32,0);b(-.86,1,0,3.15,1.13,1.12,Y);ax(-.9,1,0,.29,3.65,D);
+      [-1.22,0].forEach(function(x){b(x,.36,0,.31,.25,1.35,D)});
       both(function(s){for(var i=0;i<6;i++){var x=-2.13+i*.49;
         b(x,1.63,s*.51,.455,.88,.59,Y).rotation.x=s*.42;
         b(x,2.06,s*.71,.43,.18,.61,D).rotation.x=s*.42;
@@ -3663,29 +3675,36 @@ function initThree(){
       ax(.76,1,0,.55,.22,D);ax(-2.52,1,0,.43,.21,S);
       part('exhaust',0,1.28,0);
       both(function(s){ax(-.94,2.59,s*.7,.24,2.36,S);up(-1.95,2.18,s*.7,.115,.89,D);up(.07,2.96,s*.7,.125,.85,D);up(.07,3.4,s*.7,.17,.05,S)});
+      [-1.7,-.12].forEach(function(x){b(x,2.4,0,.12,.12,1.71,D)});
       part('drive',.48,.18,-.25);ax(1.1,1,0,.2,.58,S);ax(1.1,1,0,.34,.19,R);
       both(function(s){ax(1.1+s*.14,1,0,.37,.09,D)});
       part('rotor',1.6,0,0);ax(2.48,1,0,.14,2.22,S);ax(2.42,1,0,.42,1.46,D);
       for(i=0;i<10;i++)ring(1.79+i*.14,1,0,.42,.049,C);
-      part('stator',3.95,0,0);
+      part('stator',4.3,0,0);
       for(i=0;i<14;i++)ring(1.68+i*.12,1,0,.674,.093,i%3?B:S);
       for(i=0;i<16;i++){var a=i*PI/8;ax(2.46,1+.55*Math.cos(a),.55*Math.sin(a),.052,1.8,C)}
-      b(2.45,.39,0,1.45,.18,1.2,B);b(2.45,1.84,0,1,.38,.83,B);
+      b(2.45,.35,0,1.45,.22,1.2,B);b(2.45,1.84,0,1,.38,.83,B);
+      ax(3.35,1,0,.7,.14,B);ax(3.47,1,0,.25,.13,S);
       part('cooler',-1.6,0,0);b(-3.46,1.47,0,.4,2.32,2.24,D);
       for(i=0;i<19;i++)b(-3.68,.46+i*.11,0,.07,.042,2.15,S);
       for(i=0;i<5;i++)b(-3.11,1.39,0,.12,1.96,.16,S).rotation.x=i*PI/5;
       ax(-3.02,1.39,0,.22,.68,Y);
+      b(-3.46,.29,0,.42,.12,2.31,B);
       part('controls',.3,2.55,1.35);b(2.5,1.17,.93,1.04,1.23,.32,W);b(2.5,1.39,1.11,.76,.45,.05,D);
+      b(2.5,1.56,.71,.89,.16,.48,D);
       for(i=0;i<4;i++)front(2.21+.19*i,.93,1.12,.053,.07,i===3?R:0x389966)
     }
     if(id==='catwalk'){
       base(9.4,1.7);
-      part('lift',0,0,1.5);both(function(s){ax(-.7,.48,s*.39,.12,2.7,Y);ax(1.38,.48,s*.39,.065,1.48,S);front(2.15,.48,s*.39,.14,.28,D)});
-      part('arms',0,.85,-.45);both(function(s){both(function(t){b(t*2,.68,s*.61,2.4,.18,.16,B).rotation.z=t*.18;front(t*3.14,.89,s*.61,.15,.23,S)})});
+      part('lift',0,.48,1.5);both(function(s){ax(-.7,.48,s*.39,.12,2.7,Y);ax(1.38,.48,s*.39,.065,1.48,S);front(2.15,.48,s*.39,.14,.28,D)});
+      front(-1.96,.48,0,.102,1.52,D);both(function(s){b(-1.96,.38,s*.66,.25,.36,.13,B)});
+      part('arms',0,.63,-.95);both(function(s){both(function(t){b(t*2,.68,s*.61,2.4,.18,.16,B).rotation.z=t*.18;front(t*3.14,.89,s*.61,.15,.23,S)})});
+      both(function(s){b(0,.46,s*.61,1.84,.15,.16,B);front(s*3.14,.89,0,.075,1.39,S);front(s*2.15,.7,0,.067,1.32,D)});both(function(s){b(2.15,.59,s*.39,.16,.32,.13,B)});
       part('tray',0,1.68,0);both(function(s){b(0,1.02,s*.297,9.28,.105,.69,S).rotation.x=-s*.47;b(0,1.2,s*.62,9.3,.14,.08,Y)});
-      part('pusher',-1.25,2.2,0);b(-4.36,1.23,0,.51,.64,.88,B);b(-4.09,1.24,0,.09,.37,.52,D);
-      part('kickers',0,.7,1.96);both(function(s){[-3,0,3].forEach(function(x){b(x,.86,s*.72,.29,.12,.57,Y);ax(x,.88,s*.54,.1,.38,D)})});
-      part('joint',0,3.15,0);ax(.18,1.15,0,.143,8.44,D);both(function(s){ax(.18+s*4.12,1.15,0,.195,.34,S)})
+      part('pusher',-1.25,2.61,0);b(-4.36,1.23,0,.51,.64,.88,B);b(-4.09,1.24,0,.09,.37,.52,D);
+      part('kickers',0,1.55,2.35);both(function(s){[-3,0,3].forEach(function(x){b(x,.86,s*.72,.29,.12,.57,Y);ax(x,.88,s*.54,.1,.38,D)})});
+      both(function(s){ax(0,.87,s*.54,.059,6.17,D)});front(0,.86,0,.077,1.16,Y);
+      part('joint',0,3.43,0);ax(.245,1.105,0,.143,8.44,D);both(function(s){ax(.245+s*4.12,1.105,0,.195,.34,S)})
     }
     if(id==='roughneck'){
       part('base',-1.2,0,0);b(-1.38,.09,0,1.08,.18,1.15,D);up(-1.38,1.23,0,.23,2.31,Y);
@@ -3693,6 +3712,7 @@ function initThree(){
       part('boom',-.45,.35,-1);
       both(function(s){[.84,1.75].forEach(function(y){b(-.53,y,s*.26,1.74,.21,.16,B);[-1.28,.23].forEach(function(x){front(x,y,s*.26,.13,.23,S)})})});
       b(.24,1.31,0,.25,1.37,.77,D);
+      [.84,1.75].forEach(function(y){front(-1.28,y,0,.095,.79,S)});
       ['backup','torque'].forEach(function(id,j){
         var y=.74+j*.51;part(id,.86,j?1.05:-.65,0);
         b(.56,y,0,.44,.38,1.43,j?Y:B);
@@ -3700,7 +3720,9 @@ function initThree(){
           for(var k=0;k<5;k++)b(.98+k*.11,y,s*.217,.048,.27,.037,S);
           up(1.53,y+.22,s*.52,.072,.07,S)})});
       part('ram',.24,0,1.3);ax(.53,1.01,.86,.13,.88,R);ax(1.16,1.01,.86,.077,.5,S);up(1.41,1.01,.86,.102,.42,D);
+      b(.23,1.01,.6,.2,.23,.62,D);b(1.41,1.23,.75,.2,.13,.29,Y);
       part('spinner',.72,2.03,0);b(.65,1.97,0,.53,.39,1.23,B);
+      b(.4,1.9,0,.17,.32,.65,D);
       both(function(s){b(1.13,1.98,s*.49,1,.14,.35,B);[1,1.44].forEach(function(x){up(x,1.81,s*.38,.19,.46,D);up(x,2.13,s*.38,.136,.2,S)})})
     }
     if(id==='elevators'){
@@ -3718,6 +3740,7 @@ function initThree(){
       part('pin',-.59,.31,.5);up(-.369,0,.36,.083,.52,S);up(-.369,.26,.36,.109,.07,D);
       part('latch',.67,.15,.61);b(.4,0,.38,.18,.32,.24,R);b(.48,0,.57,.12,.13,.41,R).rotation.y=.32;up(.4,0,.38,.057,.41,S);
       part('links',0,1.24,0);
+      put(lathe([[.19,2.4],[.38,2.4],[.38,2.76],[.19,2.76],[.19,2.4]]),D,0,0,0);both(function(s){ax(s*.48,2.58,0,.154,.49,S);ax(s*.73,2.58,0,.205,.08,D)});
       both(function(s){
         ring(s*.79,0,0,.216,.064,R);ring(s*.57,2.58,0,.216,.064,R);
         line([s*.79,.21,0],[s*.57,2.37,0],.081,R)
@@ -3730,12 +3753,13 @@ function initThree(){
       part('motor',-1.2,.47,0);ax(-.71,1.49,0,.33,.97,B);ax(-1.2,1.49,0,.37,.17,D);
       for(i=0;i<12;i++)ax(-.69,1.49+.33*Math.sin(i*PI/6),.33*Math.cos(i*PI/6),.038,.75,S);
       b(-.74,1.1,0,.87,.22,.62,D);
-      part('pump',.08,.72,.98);ax(-.065,1.49,0,.18,.26,Y);b(.32,1.49,0,.55,.53,.58,D);up(.32,1.11,0,.128,.23,S);
-      part('valves',.8,1.21,0);b(.94,1.31,0,.63,.57,1.04,S);
+      part('pump',.08,.72,.98);ax(-.085,1.49,0,.18,.32,Y);b(.32,1.49,0,.55,.53,.58,D);up(.32,1.11,0,.128,.27,S);
+      part('valves',.8,1.21,0);b(.94,1.31,0,.63,.65,1.04,S);
       for(i=-1;i<=1;i++){ax(.94,1.74,i*.34,.116,.8,D);ax(1.36,1.74,i*.34,.073,.08,R)}
-      front(.89,1.44,.55,.17,.14,D);front(.89,1.44,.631,.145,.025,W);b(.92,1.48,.66,.02,.12,.022,R).rotation.z=-.54;
+      front(.89,1.44,.55,.17,.14,D);front(.89,1.44,.631,.145,.025,W);b(.92,1.48,.65,.02,.12,.022,R).rotation.z=-.54;
       part('filter',.41,0,1.06);both(function(s){up(s*.23,.52,.83,.153,.69,W);up(s*.23,.9,.83,.17,.12,D)});
-      part('cooler',0,.65,-1.16);b(-.48,1.59,-.58,1.27,1.13,.21,D);fan(-.48,1.59,-.43,.49)
+      b(0,.9,.742,.79,.109,.23,B);
+      part('cooler',0,.65,-1.16);b(-.48,1.56,-.58,1.27,1.13,.21,D);fan(-.48,1.56,-.43,.49)
     }
     if(id==='vfd'){
       base(8.8,3.32);b(0,.35,0,8.63,.13,3.28,S);
@@ -3747,21 +3771,56 @@ function initThree(){
         b(x,1.62,-.78,w,2.38,.11,D);
         both(function(s){b(x+s*(w/2-.055),1.62,-.2,.11,2.38,1.11,S)});
         b(x,2.72,-.15,w,.17,1.19,col);b(x,.52,-.15,w,.17,1.19,col)
+      b(x,.412,-.2,w,.08,1.11,D);b(x,1.57,-.49,w-.2,2.01,.53,S)
       }
       part('input',-2.1,0,0);cabinet(-2.42,1.44,B);b(-2.42,1.66,.14,1.21,2.01,.38,S);
+      b(-2.42,1.66,-.16,1,1.75,.3,D);
       b(-2.42,1.89,.38,.73,.54,.12,D);b(-2.42,1.83,.5,.45,.1,.16,R);
       part('rect',-.6,0,1.14);cabinet(-.92,1.5,B);
       for(i=0;i<6;i++){var x=-1.31+(i%3)*.4,y=1.26+Math.floor(i/3)*.76;b(x,y,0,.31,.63,.49,D);
         for(j=0;j<5;j++)b(x,y-.22+j*.11,.26,.29,.04,.09,S)}
       part('bus',.68,0,2.1);cabinet(.55,1.37,Y);
       for(i=0;i<3;i++){up(.15+i*.4,1.49,0,.166,1.23,B);up(.15+i*.4,2.13,0,.14,.07,W)}
-      both(function(s){b(.55,2.33+s*.083,.08,1.41,.068,.29,C)});
+      b(.55,.856,0,1.2,.12,.63,D);b(.55,2.29,0,1.16,.3,.51,S);
+      both(function(s){b(.55,2.33+s*.083,.245,1.33,.068,.19,C)});
       part('inv',2.24,0,.61);cabinet(2.25,1.96,B);
       for(i=0;i<3;i++){var ix=1.65+i*.6;b(ix,1.61,0,.51,1.82,.67,W);b(ix,1.91,.36,.39,.6,.07,D);fan(ix,1.17,.37,.185)}
       part('air',0,4.72,0);both(function(s){b(s*2,3.59,0,1.74,.63,1.78,S);up(s*2,3.94,0,.69,.08,D);for(var a=0;a<5;a++)b(s*2,3.99,0,1.27,.045,.055,W).rotation.y=a*PI/5})
+      b(0,3.32,0,5.91,.12,1.91,D);
+    }
+      if(id==='bha'){
+      // Shoulder heights define mating faces. Each pin enters a recessed box.
+      function tool(key,lo,hi,radius,delta,col,hasPin){
+        part(key,0,delta,0);
+        var bore=.117, socket=.24;
+        put(lathe([[hasPin?bore:socket,lo],[radius-.04,lo],[radius,lo+.05],[radius,hi-.05],[radius-.04,hi],[socket,hi],[socket,hi-.46],[bore,hi-.46],[bore,lo+(hasPin?0:.46)],[hasPin?bore:socket,lo+(hasPin?0:.46)],[hasPin?bore:socket,lo]]),col,0,0,0);
+        if(hasPin){
+          put(lathe([[bore,lo],[bore,lo-.4],[.18,lo-.4],[.229,lo],[bore,lo]]),S,0,0,0);
+          for(var j=0;j<6;j++)put(new T.TorusGeometry(.218-j*.007,.013,6,28),D,0,lo-.05-j*.06,0,[PI/2,0,0])
+        }
+        for(var k=0;k<2;k++)put(lathe([[radius-.01,hi-.14-k*.09],[radius+.008,hi-.14-k*.09],[radius+.008,hi-.10-k*.09],[radius-.01,hi-.10-k*.09]]),D,0,0,0)
+      }
+      tool('cross',6.84,7.81,.31,2.1,S,true);
+      tool('collar',4.1,6.84,.37,1.06,0x56697A,true);
+      tool('stab',2.16,4.1,.36,0,Y,true);
+      for(i=0;i<3;i++){
+        var angle=i*2*PI/3;
+        function pad(r,y,w,h,d,col){b(Math.sin(angle)*r,y,Math.cos(angle)*r,w,h,d,col).rotation.y=angle}
+        pad(.42,3.12,.26,1.28,.21,Y);
+        for(j=0;j<7;j++)pad(.53,2.61+j*.17,.215,.15,.04,D)
+      }
+      tool('sub',1.21,2.16,.34,-1,S,false);
+      part('pdc',0,-2,0);
+      // Use the same complete cutting head as the stand-alone PDC model.
+      var head=Object.create(K),meshes=[];
+      head.part=head.piece=function(){return {}};
+      head.add=function(_,__,geo,mat,pos,rot){var m=K.add(p,c,geo,mat,pos,rot);meshes.push(m);return m};
+      buildBit(head);
+      meshes.forEach(function(m){m.scale.setScalar(.55);m.position.multiplyScalar(.55)})
     }
   }
   packages.forEach(function(q){builders[q[0]]=function(K){machine(K,q[0])}});
+      RUN.bha=packages.find(function(q){return q[0]==='bha'})[5].map(function(row){return [row[0],'all','spin',SY(-2)]});
 
 
   /* ----- procedural textures for the rig location ----- */
@@ -3954,7 +4013,7 @@ function initThree(){
       S.paint=function(c,ds){return K.paint(o.tint&&o.tint[c]!=null?o.tint[c]:c,ds)};
       S.part=function(pid){var q={id:pid,pieces:[],mats:[]};S.parts[pid]=q;return q};
       S.piece=function(pp,off){var c={s:new T.Group(),g:new T.Group(),off:new T.Vector3(off[0],off[1],off[2])};c.g.add(c.s);g.add(c.g);pp.pieces.push(c);return c};
-      S.add=function(pp,c,geo,mt,pos,rot){var me=new T.Mesh(geo,mt);if(pos)me.position.set(pos[0],pos[1],pos[2]);if(rot)me.rotation.set(rot[0],rot[1],rot[2]);if(!(o.skip&&o.skip.indexOf(pp.id)>=0))c.s.add(me);return me};
+      S.add=function(pp,c,geo,mt,pos,rot){var me=new T.Mesh(geo,mt);me.userData.turn=o.turn&&o.turn.includes(pp.id);if(pos)me.position.set(pos[0],pos[1],pos[2]);if(rot)me.rotation.set(rot[0],rot[1],rot[2]);if(!(o.skip&&o.skip.indexOf(pp.id)>=0))c.s.add(me);return me};
       S.boltsX=function(pp,c,mt,n,r,x,cy){for(var q=0;q<n;q++){var a=q*2*PI/n;S.add(pp,c,hexX,mt,[x,(cy||0)+r*Math.cos(a),r*Math.sin(a)])}};
       S.boltsY=function(pp,c,mt,n,r,y){for(var q=0;q<n;q++){var a=q*2*PI/n;S.add(pp,c,hexY,mt,[r*Math.cos(a),y,r*Math.sin(a)])}};
       builders[id](S);
@@ -3964,7 +4023,7 @@ function initThree(){
       if(o.pin){var pv=g.localToWorld(new T.Vector3(o.pin[0],o.pin[1],o.pin[2]));outer.position.set(o.at[0]-pv.x,o.at[1]-pv.y,o.at[2]-pv.z)}else outer.position.set(o.at[0]-cx,o.at[1]-oy,o.at[2]-cz);outer.updateMatrixWorld(true);
       var minR=o.min==null?0.045:o.min,n=0;
       g.traverse(function(me){if(!me.isMesh)return;me.geometry.computeBoundingSphere();if(me.geometry.boundingSphere.radius*s<minR)return;
-          var out=K.add(p,pc,me.geometry,me.material);me.updateMatrixWorld(true);me.matrixWorld.decompose(out.position,out.quaternion,out.scale);n++});
+          var out=K.add(p,me.userData.turn?o.shaft:pc,me.geometry,me.material);me.updateMatrixWorld(true);me.matrixWorld.decompose(out.position,out.quaternion,out.scale);n++});
       if(!o.noplan){var fb=new T.Box3().setFromObject(outer);if(fb.max.x-fb.min.x>0.5||fb.max.z-fb.min.z>0.5)mark(p.id,id,fb.min.x,fb.max.x,fb.min.z,fb.max.z,{lab:o.lab,pri:o.pri,k:o.k})}
       return n}
 
@@ -4115,7 +4174,7 @@ function initThree(){
     K.add(p,pc,tbox(2.7,2.3,2.7,1.2),cm(X.corr,0xF1F2F3,{m:0.25,r:0.5}),[3.7,H0+1.15,-2.6]);K.add(p,pc,box(0.04,0.9,1.9),K.glass(),[2.34,H0+1.45,-2.6]);K.add(p,pc,box(1.9,0.9,0.04),K.glass(),[3.7,H0+1.45,-1.24]);K.add(p,pc,box(2.8,0.12,2.8),K.paint(0x9AA3AA),[3.7,H0+2.36,-2.6]);
     K.add(p,pc,tbox(0.08,2.6,4.4,1.2),cm(X.corr,0xE9EBEC,{m:0.2,r:0.6}),[-5.15,H0+1.3,1.9]);
     embed(p,pc,'dw',{s:0.5,rot:[0,PI/2,0],at:[-1.3,H0,-3.0],noplan:true});
-    embed(p,pc,'rt',{s:0.42,at:[0,H0,0],noplan:true});
+    embed(p,pc,'rt',{s:0.42,pin:[0,0,0],skip:['pipe','slips'],at:[0,H0,0],noplan:true});
     markc('floor','floor',0,0,10.4,8.4,{lab:'Rig floor',pri:1});
     var wm=K.paint(WH),rm=gold,H1=44,A0=1.95,A1=1.02,N=16;
     function half(y){return A0+(A1-A0)*(y-H0)/(H1-H0)}
@@ -4147,9 +4206,11 @@ function initThree(){
 
 
     for(i=0;i<6;i++)for(j=0;j<5;j++){if(Math.abs(-1.6+i*0.64)<0.9)continue;K.add(p,pc,cylY(0.07,0.07,RB+0.9-H0,8),K.steel(j%2?0x6F7A83:0x7C858C),[-1.6+i*0.64+(i<2?-0.3:0.3)*0,(RB+0.9+H0)/2,hb+0.5+j*0.36])}
-    embed(p,pc,'td',{s:0.42,at:[0,H0+3.6,0],noplan:true});
+    var drillJoint=K.piece(p,[0,0,0]);
+    embed(p,pc,'td',{s:.42,pin:[0,1.97,0],at:[0,H0+3.6,0],skip:['links','elev'],shaft:drillJoint,turn:['quill','ibop','saver'],noplan:true});
     [0.3,-0.3].forEach(function(x){bar(p,pc,K.steel(0x6F7A83),[x,H1+0.8,0],[x,H0+7.6,0],0.028)});
-    K.add(p,pc,cylY(0.09,0.09,6.2,12),K.steel(0x6F7A83),[0,H0+3.1,0]);
+    K.add(p,drillJoint,cylY(.09,.09,3.6,20),K.steel(0x6F7A83),[0,H0+1.8,0]);
+    K.add(p,drillJoint,box(.038,.56,.009),K.paint(0xFFD540),[0,H0+2.18,.088]);
     bar(p,pc,K.steel(0x6F7A83),[-0.5,H1-0.4,-0.9],[-1.2,H0+0.6,-2.2],0.07);
     bar(p,pc,K.paint(0xB5381F),[-1.5,H0,-1.6],[-1.15,H0+9.5,-1.0],0.08);
     K.add(p,pc,new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(-1.15,H0+9.5,-1.0),new T.Vector3(-1.05,H0+5.6,-0.9),new T.Vector3(-0.4,H0+5.2,-0.4),new T.Vector3(0,H0+6.3,-0.1)]),30,0.075,8,false),K.rubber());
@@ -4172,8 +4233,8 @@ function initThree(){
       var unit=K.part(id),piece=K.piece(unit,[0,1,0]);
       embed(unit,piece,id,Object.assign({at:at,s:scale,rot:[0,angle,0],min:.018},opts||{}))
     }
-    install('roughneck',[2.15,H0,0.14],.94,PI,{lab:'Roughneck'});
-    install('elevators',[0,H0+1.76,0],.67,0,{pin:[0,0,0],noplan:true});
+    install('roughneck',[1.145,H0,0],.94,PI,{lab:'Roughneck'});
+    install('elevators',[0,H0+2.72,0],.67,0,{pin:[0,0,0],noplan:true});
     install('hpu',[-5.25,GY,4.66],1,0,{lab:'Hydraulic unit'});
     blob(-5.25,4.66,3.9,2.2,.55);
     install('catwalk',[0,GY,11.25],1,PI/2,{lab:'Catwalk',pri:1});
@@ -4186,6 +4247,8 @@ function initThree(){
     [6.4,7.0].forEach(function(x){[8.6,12.2].forEach(function(z){K.add(p,pc,box(0.6,0.3,0.25),K.paint(0x7A5A36),[x,0.15,z])})});
     embed(p,pc,'mwd',{noplan:true,s:0.5,rot:[PI/2,0,0],at:[6.4,0.45,10.4]});
     embed(p,pc,'motor',{noplan:true,s:0.5,rot:[PI/2,0,0],at:[7.15,0.45,10.4]});
+      install('bha',[8.55,.23,9.6],.78,0,{rot:[PI/2,0,0],lab:'Rotary BHA'});
+      [9.14,11.44].forEach(function(z){K.add(p,pc,box(1,.37,.28),K.paint(0x7A5A36),[8.55,.185,z])});
     K.add(p,pc,box(1.8,0.14,1.0),K.paint(0x7A5A36),[8.0,0.07,13.6]);K.add(p,pc,box(1.8,0.14,1.0),K.paint(0x7A5A36),[9.8,0.07,13.6]);
     embed(p,pc,'tri',{noplan:true,s:0.3,at:[8.0,0.14,13.6]});embed(p,pc,'bit',{noplan:true,s:0.3,at:[9.8,0.14,13.6]});
     blob(0,11.2,6,10,0.4);
@@ -4530,7 +4593,7 @@ function initThree(){
       var ge=new T.BufferGeometry();ge.setAttribute('position',new T.BufferAttribute(pos,3));
       var pm=new T.Points(ge,new T.PointsMaterial({size:0.85,map:new T.CanvasTexture(c),alphaTest:0.5,color:new T.Color(0xE2BF7C).convertSRGBToLinear(),sizeAttenuation:true}));pm.frustumCulled=false;K.g.add(pm);
       var bitFace=HLEN-0.2;
-      K.tick=function(tm){HB.s.rotation.z=tm*4.5;
+      K.tick=function(tm){drillJoint.s.rotation.y=-tm*3;HB.s.rotation.z=-tm*4.5;
         for(var i=0;i<N;i++){var q=sd[i],d=bitFace*(1-((tm*0.06+q[2])%1)),A=hp(d),B=hp(Math.max(0,d-0.3)),ty=B.y-A.y,tz=B.z-A.z,l=Math.hypot(ty,tz)||1,an=q[0]+tm*1.3,cr=-Math.abs(Math.cos(an))*q[1]-0.06,sr=Math.sin(an)*q[1];
           pos[i*3]=cr;pos[i*3+1]=A.y+sr*(-tz/l);pos[i*3+2]=A.z+sr*(ty/l)}
         ge.attributes.position.needsUpdate=true};K.tick(0);
@@ -4567,11 +4630,11 @@ function initThree(){
   function buildTanks(K){
     var p,pc,m,i,TB=0x2E5A88,UR=0xC8402A,GY=0x5B6F80;
     p=K.part('tank');m=K.paint(TB);
-    pc=K.piece(p,[0,0,0]);K.add(p,pc,box(12.1,0.1,3.1),m,[0,-0.05,0]);K.add(p,pc,box(12.1,1.6,0.08),m,[0,0.8,-1.5]);[6,-6].forEach(function(x){K.add(p,pc,box(0.08,1.6,3.0),m,[x,0.8,0])});
+    pc=K.piece(p,[0,0,-3.75]);K.add(p,pc,box(12.1,0.1,3.1),m,[0,-0.05,0]);K.add(p,pc,box(12.1,1.6,0.08),m,[0,0.8,-1.5]);[6,-6].forEach(function(x){K.add(p,pc,box(0.08,1.6,3.0),m,[x,0.8,0])});
     [1.2,-1.2].forEach(function(z){K.add(p,pc,box(12.5,0.25,0.25),K.paint(0x2B3036),[0,-0.22,z])});
     K.add(p,pc,box(12.0,0.05,0.6),K.steel(0x6F7A83),[0,1.62,-1.2]);
     for(i=0;i<7;i++)K.add(p,pc,box(0.05,0.9,0.05),K.paint(0xFFC400),[-6+i*2,2.05,-1.5]);[2.5,2.1].forEach(function(y){K.add(p,pc,box(12.0,0.05,0.05),K.paint(0xFFC400),[0,y,-1.5])});
-    pc=K.piece(p,[0,0,2.2]);K.add(p,pc,box(12.1,1.6,0.08),m,[0,0.8,1.5]);
+    K.add(p,pc,box(12.1,1.6,0.08),m,[0,0.8,1.5]);
 
     p=K.part('walls');pc=K.piece(p,[0,0,0]);m=K.paint(0x24486F);
     [-4,-2,0,2,4].forEach(function(x,k){var h=k?1.5:1.2;K.add(p,pc,box(0.06,h,2.9),m,[x,h/2,0]);
@@ -4639,9 +4702,9 @@ function initThree(){
     for(i=0;i<12;i++){a=i*PI/6;var m2=K.add(p,pc,box(0.03,1.6,0.03),K.chrome());m2.rotation.order='YZX';m2.rotation.set(0,a,-0.43);m2.position.set(0.79*Math.cos(a),2.32,-0.79*Math.sin(a))}
 
     p=K.part('housing');m=K.paint(TB,true);
-    pc=K.piece(p,[0,0,0]);K.add(p,pc,new T.CylinderGeometry(1.4,1.4,1.8,40,1,true,PI/2,PI),m,[0,2.3,0]);K.add(p,pc,new T.RingGeometry(0.4,1.4,40,1,PI,PI),m,[0,3.2,0],[-PI/2,0,0]);
+    pc=K.piece(p,[-3.15,0,0]);K.add(p,pc,new T.CylinderGeometry(1.4,1.4,1.8,40,1,true,PI/2,PI),m,[0,2.3,0]);K.add(p,pc,new T.RingGeometry(0.4,1.4,40,1,PI,PI),m,[0,3.2,0],[-PI/2,0,0]);
     K.add(p,pc,new T.RingGeometry(1.15,1.4,40),m,[0,1.4,0],[-PI/2,0,0]);
-    pc=K.piece(p,[0,0,2.6]);K.add(p,pc,new T.CylinderGeometry(1.4,1.4,1.8,40,1,true,-PI/2,PI),m,[0,2.3,0]);K.add(p,pc,new T.RingGeometry(0.4,1.4,40,1,0,PI),m,[0,3.2,0],[-PI/2,0,0]);
+    K.add(p,pc,new T.CylinderGeometry(1.4,1.4,1.8,40,1,true,-PI/2,PI),m,[0,2.3,0]);K.add(p,pc,new T.RingGeometry(0.4,1.4,40,1,0,PI),m,[0,3.2,0],[-PI/2,0,0]);
     K.add(p,pc,box(0.6,0.8,0.05),K.paint(0x24486F),[0,2.3,1.41]);K.add(p,pc,box(0.08,0.2,0.06),K.chrome(),[0.2,2.3,1.45]);
 
     p=K.part('effluent');pc=K.piece(p,[-1.6,0,0]);m=K.paint(TB);
@@ -5054,13 +5117,13 @@ function initThree(){
     p=K.part('pipe');pc=K.piece(p,[0,0,0]);K.add(p,pc,cylY(0.18,0.18,5.2,20),K.steel(0x6F7A83),[0,1.3,0]);K.add(p,pc,cylY(0.27,0.27,0.7,20),K.steel(0x6F7A83),[0,3.4,0]);
 
     p=K.part('slips');
-    for(i=0;i<3;i++){a=i*2*PI/3;var c=K.piece(p,[1.0*Math.sin(a+1.0),2.7,1.0*Math.cos(a+1.0)]);
+    for(i=0;i<3;i++){a=i*2*PI/3;var c=K.piece(p,[0,2.7,0]);
       K.add(p,c,new T.LatheGeometry([new T.Vector2(0.2,0.5),new T.Vector2(0.34,0.5),new T.Vector2(0.5,1.3),new T.Vector2(0.2,1.3),new T.Vector2(0.2,0.5)],10,a+0.08,2*PI/3-0.16),K.steel(0x8C959C,true));
       K.add(p,c,new T.LatheGeometry([new T.Vector2(0.19,0.55),new T.Vector2(0.19,1.25)],6,a+0.3,2*PI/3-0.6),K.dark(true));
       K.add(p,c,new T.TorusGeometry(0.13,0.03,6,14,PI),K.paint(0xFFC400),[0.42*Math.sin(a+1.0),1.32,0.42*Math.cos(a+1.0)],[0,a+1.0+PI/2,0])}
 
     p=K.part('bushing');
-    [0,1].forEach(function(k){var c=K.piece(p,[k?-1.4:1.4,1.7,0]),m=K.steel(0x5B6268,true);
+    [0,1].forEach(function(k){var c=K.piece(p,[0,1.78,0]),m=K.steel(0x5B6268,true);
       K.add(p,c,new T.CylinderGeometry(0.75,0.62,0.7,24,1,true,k*PI,PI),m,[0,0.45,0]);K.add(p,c,new T.CylinderGeometry(0.52,0.36,0.7,24,1,true,k*PI,PI),m,[0,0.45,0]);
       K.add(p,c,new T.RingGeometry(0.52,0.75,24,1,k*PI+PI/2,PI),m,[0,0.8,0],[-PI/2,0,0])});
 
@@ -5090,14 +5153,14 @@ function initThree(){
     K.add(p,pc,cylY(0.55,0.62,0.45,32),m,[0,1.78,0]);
     for(i=0;i<3;i++){a=i*2*PI/3;put(K.add(p,pc,box(0.46,1.05,0.62),m),a,0.56,1.05,0.1)}
 
-    p=K.part('res');for(i=0;i<3;i++){a=i*2*PI/3;var c=K.piece(p,[1.3*Math.cos(a),1.3,-1.3*Math.sin(a)]);put(K.add(p,c,cylX(0.17,0.17,0.08,20),K.steel(0x8C959C)),a,0.84,1.25,0.1);put(K.add(p,c,cylX(0.06,0.06,0.1,6),K.dark()),a,0.86,1.25,0.1)}
+    p=K.part('res');for(i=0;i<3;i++){a=i*2*PI/3;var c=K.piece(p,[2,1.05,0]);put(K.add(p,c,cylX(0.17,0.17,0.08,20),K.steel(0x8C959C)),a,0.84,1.25,0.1);put(K.add(p,c,cylX(0.06,0.06,0.1,6),K.dark()),a,0.86,1.25,0.1)}
 
-    p=K.part('nozzles');for(i=0;i<3;i++){a=(i+0.5)*2*PI/3;var c2=K.piece(p,[1.1*Math.cos(a),0.3,-1.1*Math.sin(a)]);
+    p=K.part('nozzles');for(i=0;i<3;i++){a=(i+0.5)*2*PI/3;var c2=K.piece(p,[-1.7,.6,0]);
       put(K.add(p,c2,cylY(0.13,0.11,0.2,16),K.steel(0x8C959C)),a,0.46,1.25);put(K.add(p,c2,cylY(0.06,0.06,0.21,10),K.bore()),a,0.46,1.248)}
 
     var jp=K.part('journals'),cp=K.part('cones'),tp=K.part('teeth');
     for(i=0;i<3;i++){a=i*2*PI/3;var cx=0.33*Math.cos(a),cz=-0.33*Math.sin(a),cy=0.38,ex=Math.cos(a),ez=-Math.sin(a);
-      var jc=K.piece(jp,[0.5*ex,0.1,0.5*ez]),cc=K.piece(cp,[1.0*ex,-1.1,1.0*ez]),tc=K.piece(tp,[1.9*ex,-1.9,1.9*ez]);
+      var jc=K.piece(jp,[0,.03,0]),cc=K.piece(cp,[0,-1.1,0]),tc=K.piece(tp,[0,-2.38,0]);
       put(K.add(jp,jc,cylY(0.1,0.19,0.42,20),K.chrome()),a,0.38,0.42,t);put(K.add(jp,jc,new T.TorusGeometry(0.2,0.035,8,20),K.rubber()),a,0.52,0.52,t+PI/2);
       jc.s.children[jc.s.children.length-1].rotation.set(PI/2,a,t,'YZX');
       put(K.add(cp,cc,new T.ConeGeometry(0.42,0.6,28),K.steel(0x4D565E)),a,0.33,cy,t);
@@ -5509,6 +5572,7 @@ $('toursub').textContent=TOUR.length+' stops, from the suction pit down the hole
       ['well','Trip tank',18,98,14,10],
       ['floor','Rig floor',34,96,32,24],['well','BOP',44,105,12,12,'c'],
       ['pipe','Pipe rack',34,124,9,17,'','v'],['catwalk','Catwalk',45,124,10,17,'','v'],['pipe','Pipe rack',57,124,9,17,'','v'],
+      ['bha','Rotary BHA',70,121,22,6],
       ['wc','Accumulator',72,128,20,10],
       ['genset','Generators',7.5,21,5,28,'','v'],['vfd','Drive house',7.5,51,5,18,'','v'],
       ['site','Diesel',7.5,5,5,14,'','v'],['site','Company man',20,148,25,8],['site','Mud engineer',48,148,25,8]];
