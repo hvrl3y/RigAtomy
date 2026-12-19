@@ -3675,7 +3675,7 @@ function initThree(){
       for(i=0;i<19;i++)b(-3.68,.46+i*.11,0,.07,.042,2.15,S);
       for(i=0;i<5;i++)b(-3.11,1.39,0,.12,1.96,.16,S).rotation.x=i*PI/5;
       ax(-3.02,1.39,0,.22,.68,Y);
-      part('controls',.3,1.4,1.35);b(2.5,1.17,.93,1.04,1.23,.32,W);b(2.5,1.39,1.11,.76,.45,.05,D);
+      part('controls',.3,2.55,1.35);b(2.5,1.17,.93,1.04,1.23,.32,W);b(2.5,1.39,1.11,.76,.45,.05,D);
       for(i=0;i<4;i++)front(2.21+.19*i,.93,1.12,.053,.07,i===3?R:0x389966)
     }
     if(id==='catwalk'){
@@ -5528,9 +5528,9 @@ $('toursub').textContent=TOUR.length+' stops, from the suction pit down the hole
     B.forEach(function(q){if(!tap[q[0]])return;var g=shape(q,'pl-glow',gg,0.3);g.setAttribute('data-z',q[0]);glows.push(g)});
     B.forEach(function(q){if(!tap[q[0]])return;var e=shape(q,'pl-eq');e.setAttribute('data-z',q[0]);els.push(e)});
     var fg=el('g',{id:'plflow',transform:'translate(0 18) scale(1 .72)'});
-    [['plr','M66,100 L77,100 L77,43.8 L75.6,43.8'],['plr','M73,43.8 L37,43.8 L37,58.8 L72,58.8 L72,73.8 L35,73.8'],
+    [['plr','M66,100 L68,100 L68,92 L77,92 L77,43.8 L75.6,43.8'],['plr','M73,43.8 L37,43.8 L37,58.8 L72,58.8 L72,73.8 L35,73.8'],
      ['plr','M65,34 L65,31.6'],['plr','M69,31 L69,33.4'],
-     ['plm','M34,70 L31.6,70'],['plm','M32.5,70 L32.5,40 L31.6,40'],['plm','M17,40 L14.8,40 L14.8,114 L33.2,114'],['plm','M17,70 L14.8,70'],
+     ['plm','M34,70 L31.6,70'],['plm','M32.5,70 L32.5,40 L31.6,40'],['plm','M17,40 L14.8,40 L14.8,111 L33.2,111'],['plm','M17,70 L14.8,70'],
      [ 'plc','M38,34 L38,31.6'],['plc','M45,34 L45,31.6'],['plc','M52,34 L52,31.6'],['plc','M38,19 L38,16.6'],['plc','M45,19 L45,16.6'],['plc','M52,19 L52,16.6'],['plc','M56,10 L58.4,10'],['plc','M75,10 L77.4,10']].forEach(function(q){
 
 
